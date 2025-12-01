@@ -1,0 +1,43 @@
+﻿title: Start
+---
+<<declare $knowsjoke to false>>
+
+Woah! A brand new day. I feel...
+    -> COOL!
+    -> Incredible!
+    -> Sleepy!
+//This is reflexive dialogue that presents a choice but doesn't have any branching 
+Now, let's get started on our day.
+But wait! A troll is blocking our way.
+
+===
+
+title: Troll
+---
+Troll: Do you know any jokes?
+    -> Nope
+        Troll: That's too bad, come back when you know a joke.
+    -> Yes! What do you call a fish with four eyes? <<if $knowsjoke is true>>
+        Troll: A nerd?
+            -> No, a fiiiiish
+                Troll: Very well, you pass.
+    
+
+===
+
+title: Joker
+---
+Joker: Hey man, wanna hear a joke?
+    -> Yes
+        Joker: What do you call a fish with four eyes?
+            -> What?
+                Joker: A fiiiish...
+                <<set $knowsjoke to true>>
+    -> No
+        Joker: Alright, your loss.
+        <<jump SadLifeStory>>
+===
+title: SadLifeStory
+---
+Joker: When I was a young man...
+===
